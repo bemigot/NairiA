@@ -7,16 +7,16 @@ blank panel.
 
 ## Wiring (defaults in `gc9a01.h`, SPI1)
 
-| Module pin | Pico GPIO | Pico pin # | Note            |
-|------------|-----------|------------|-----------------|
-| VCC        | 3V3 OUT   | 36         | 3.3 V           |
-| GND        | GND       | 38         | any GND         |
-| SCL / CLK  | **GP10**  | 14         | SPI1 SCK        |
-| SDA / DIN  | **GP11**  | 15         | SPI1 TX (MOSI)  |
-| CS         | **GP9**   | 12         | chip select     |
-| DC         | **GP8**   | 11         | data/command    |
-| RST        | **GP12**  | 16         | reset           |
-| BLK / BL   | **GP13**  | 17         | backlight (high = on) |
+| LCD  | pin | Pico GPIO | Note          |
+|------|-----|-----------|---------------|
+| RST  | 10  | **GP7**   | Reset         |
+| CS   | 11  | **GP8**   | Chip Select   |
+| DC   | 12  | **GP9**   | Data/Command  |
+| SDA  | 15  | **GP11**  | SPI1 TX       |
+| SCL  | 14  | **GP10**  | SPI1 SCK      |
+| ---  | --- | ---       | ---           |
+| GND  | 38  | GND       |               |
+| VCC  | 36  | 3V3 OUT   |               |
 
 Different module pinout? Edit the `#define`s at the top of `gc9a01.h` and rebuild.
 

@@ -11,13 +11,15 @@
 #include "hardware/spi.h"
 
 // ---- Wiring (edit to taste) ----------------------------------------------
+// Control block (RST/CS/DC) on GP7/8/9 — contiguous, just above the SPI1 pair,
+// matching the module's pin order. See Readme.md wiring table.
 #define GC9A01_SPI_PORT spi1
+#define GC9A01_PIN_RST   7   // reset
+#define GC9A01_PIN_CS    8   // chip select
+#define GC9A01_PIN_DC    9   // data/command
 #define GC9A01_PIN_SCK  10   // SPI1 SCK  (module: SCL/CLK)
 #define GC9A01_PIN_MOSI 11   // SPI1 TX   (module: SDA/DIN/MOSI)
-#define GC9A01_PIN_CS    9   // chip select
-#define GC9A01_PIN_DC    8   // data/command
-#define GC9A01_PIN_RST  12   // reset
-#define GC9A01_PIN_BL   13   // backlight (drive high = on)
+#define GC9A01_PIN_BL   13   // backlight (drive high = on; unused on 7-pin modules)
 
 // SPI clock. Peripheral max is clk_sys/2 (62.5 MHz @125 MHz). 40 MHz is a safe
 // default for jumper-wire setups; bump toward 62500000 once stable.
