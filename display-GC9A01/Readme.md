@@ -42,6 +42,51 @@ make -j
 - Serial: `ls /dev/cu.usbmodem*` then `screen /dev/cu.usbmodem* 115200` →
   prints `fill RED (0xF800)`, etc.
 
+## Run & debug over USB
+
+Everything here works over the single USB-C cable — no SWD probe. You get
+flash + run + observe, **but not breakpoints/stepping** (that needs SWD; see
+[../Debug.md](../Debug.md)).
+
+**Flash** — BOOTSEL drag-drop (above), or via picotool. This app is built with
+`pico_enable_stdio_usb`, which exposes a USB reset interface, so picotool can
+reset a *running* board into BOOTSEL with no button press:
+
+```sh
+picotool load -x build/display_gc9a01.uf2   # load + execute
+picotool reboot -f -u                        # reboot running board into BOOTSEL
+```
+
+(See [../picotool.md](../picotool.md) for a fuller picotool cheatsheet.)
+
+**Serial I/O** — `printf` out, `getchar`/`scanf` in:
+
+```sh
+screen /dev/cu.usbmodem* 115200              # Ctrl-A then K to quit
+```
+
+### printf debugging
+
+With `pico_enable_stdio_usb(target 1)` in CMakeLists, all of stdout (`printf`,
+`puts`, …) is routed over USB CDC serial — this is the primary debugging tool
+when you have no probe.
+
+- **Don't lose the first lines.** USB only enumerates a second or two *after* the
+  app starts. Either `sleep_ms(2000)` before the first print (what `main.c` does),
+  or block until the host attaches:
+  ```c
+  #include "pico/stdio_usb.h"
+  while (!stdio_usb_connected()) sleep_ms(100);
+  ```
+- **Crashes talk too.** The SDK's `panic()`, failed `assert()`, and the default
+  hard-fault handler all print a message over this same serial before halting —
+  often the fastest way to localize a fault.
+- **Flush if needed:** `stdio_flush()` forces buffered output out immediately
+  (useful right before a `sleep`, a tight loop, or a suspected crash point).
+- **Limit:** if the firmware faults *before* USB init completes (e.g. a crash
+  loop in early boot), nothing enumerates and you see nothing — that blind spot
+  is exactly where SWD earns its keep.
+
 ## Troubleshooting
 
 | Symptom | Likely cause / fix |
