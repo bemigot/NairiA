@@ -32,6 +32,8 @@
 - Features: WP#, Unique ID, QPI, XIP, DTR, Secured OTP, S/W & H/W RESET, Suspend
 - Temperature: -40℃  to +85℃
 
+See also [W25Q16JV Data Sheet](W25Q16JV.pdf) (downloaded as `W25Q16JV_DTR RevI 05252026 Plus.pdf`) - source [W]
+
 ## GC9A01 display
 
 - [LCD Wiki](https://www.lcdwiki.com/1.28inch_IPS_Module)
@@ -42,3 +44,4 @@
 [2] [HW Design](https://pip.raspberrypi.com/documents/RP-008279-DS)  
 [3] [Pico](https://pip.raspberrypi.com/documents/RP-008307-DS)  
 [C] [C/C++](https://pip.raspberrypi.com/documents/RP-008276-DS)
+[W] [Winbond](https://www.winbond.com/hq/new-online-purchasing-guide/index.html?__locale=en&pLine=/product/code-storage-flash/qspi-nor/&pNo=W25Q16JV)
