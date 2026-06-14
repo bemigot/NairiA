@@ -31,6 +31,11 @@
 - Frequency (MHz): 133 (x1, x2, x4) / 104 (x4, DTR)
 - Features: WP#, Unique ID, QPI, XIP, DTR, Secured OTP, S/W & H/W RESET, Suspend
 - Temperature: -40℃  to +85℃
+
+## GC9A01 display
+
+- [LCD Wiki](https://www.lcdwiki.com/1.28inch_IPS_Module)
+- [Rev.1.0 Preliminary 2019-07-02 Data Sheet](GC9A01A.pdf)
 -----------
 
 [1] [MCU](https://pip.raspberrypi.com/documents/RP-008371-DS)  
