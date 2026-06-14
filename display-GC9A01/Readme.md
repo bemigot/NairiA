@@ -5,7 +5,9 @@ Cycles full-screen colors (RED→GREEN→BLUE→WHITE→BLACK, 1 s each) with an
 on-board-LED + USB-serial heartbeat so a dead board is distinguishable from a
 blank panel.
 
-## Wiring (defaults in `gc9a01.h`, SPI1)
+## Wiring
+
+Defaults in [`gc9a01.h`](gc9a01.h), SPI1:
 
 | LCD  | pin | Pico GPIO | Note          |
 |------|-----|-----------|---------------|
@@ -54,7 +56,7 @@ reset a *running* board into BOOTSEL with no button press:
 
 ```sh
 picotool load -x build/display_gc9a01.uf2   # load + execute
-picotool reboot -f -u                        # reboot running board into BOOTSEL
+picotool reboot -f -u                       # reboot running board into BOOTSEL
 ```
 
 (See [../picotool.md](../picotool.md) for a fuller picotool cheatsheet.)
