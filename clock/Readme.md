@@ -10,3 +10,7 @@ minute. Runs under MicroPython via Thonny.
 - [`get_firmware.sh`](get_firmware.sh) — fetch the gc9a01 MicroPython firmware
 
 Wiring matches [`display-GC9A01`](../display-GC9A01/Readme.md) (SPI1).
+
+## TODO
+
+- Measure RTC drift overnight; expected within ±0.9s over 8h given the ±30 ppm XTAL spec.
