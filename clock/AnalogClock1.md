@@ -55,13 +55,13 @@ See [`draw_demo.py`](draw_demo.py).
 
 ## Analog clock
 
-> analog clock - hands minutes-hours - no digits on dial - running
-> circle color painting - when reaches 12 - turn off and start anew
+> analog clock - hands minutes-hours - no digits on dial - real time
+> seconds as color ring - when reaches 12 - turn off and start anew
 
-The code handles 2D trigonometry to draw moving hour and minute hands.
-It includes a continuous rainbow-color ring around the perimeter
-that completely clears the screen and restarts every time
-the hands hit the 12 o'clock mark.
+The code uses 2D trigonometry to place the hour and minute hands at the current
+time. A rainbow ring around the perimeter is the seconds indicator: it adds one
+block per second and, on reaching 12 (each minute), blanks the screen and starts
+anew. Time comes from the Pico's real-time clock.
 
 ### Mathematics and Coordinate System
 
@@ -90,12 +90,11 @@ Requires the `gc9a01` firmware flashed first — see the getting-started steps a
 
 ### UI Execution Details
 
-* **Simulated time**: the loop advances a counter (`minutes += 1` every ~0.1 s),
-  so it runs fast for demonstration — it is *not* driven by a real-time clock.
-* **Flicker-free overwrites**: rather than redrawing the whole face each tick
-  (slow over SPI), the script caches the previous hand endpoints (`old_hx/hy`,
-  `old_mx/my`) and erases just those two lines in black before drawing the new ones.
-* **Continuous arc fill**: the ring is redrawn from 0° up to the current minute
-  angle each tick, so it sweeps a full $360^\circ$ as the minutes approach 60.
-* **Reset at 12**: when `hours == 12 and minutes == 0`, the screen is blanked, the
-  hand-tracking variables are reset, and the ring restarts from 12 o'clock.
+* **Real time**: the loop reads the Pico RTC (`time.localtime()`) and acts only
+  when the second changes (polling every 50 ms) — not a fast simulation.
+* **Seconds ring**: one rainbow block is added per second (6° each), so the ring
+  completes a full $360^\circ$ over a minute.
+* **Incremental draw**: only the new arc segment is drawn each second rather than
+  repainting the whole ring — that is what keeps it flicker-free.
+* **Per-minute reset**: when the second wraps to 0 the screen is blanked, the
+  hands are redrawn for the new minute, and the ring restarts from 12.

@@ -21,3 +21,13 @@ pico_enable_stdio_uart(basic_test 0)
 
 # .uf2 + .bin + .hex + .map
 pico_add_extra_outputs(basic_test)
+
+# RTC set/get sample (datasheet 4.8) - separate firmware
+add_executable(rtc_demo rtc_demo.c)
+target_link_libraries(rtc_demo
+    pico_stdlib
+    hardware_rtc
+)
+pico_enable_stdio_usb(rtc_demo 1)
+pico_enable_stdio_uart(rtc_demo 0)
+pico_add_extra_outputs(rtc_demo)

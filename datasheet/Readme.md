@@ -18,6 +18,7 @@
   + I2C controllers - 2
   + PIO state machines - 8
   + PWM channels - 16
+  + RTC - 1, on-chip Real-time Clock (no battery backup; loses time when unpowered) - source [1] §4.8
   + SPI controller - 2
   + UART - 2
   + USB 1.1 controller and PHY, with host and device support

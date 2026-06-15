@@ -4,6 +4,7 @@
 - [x] basic test — `basic-test/` blinks LED + prints measured clocks over USB serial
 - [x] basic test board-2 — OK
 - [x] hook 1.28" 240x240 GC9A01-based round display via SPI
+- [x] MicroPython analog clock on the display — [clock/](clock/Readme.md)
 
 ## USB-Serial
 
