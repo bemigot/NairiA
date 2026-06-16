@@ -1,0 +1,37 @@
+# Source manifest for installing Thonny via Pixi.
+#
+# install-Thonny.sh (Pixi branch) copies this file to ~/.local/share/thonny/
+# and runs `pixi install` there, so the resulting environment lives outside this
+# repo checkout. These two files -- install-Thonny.sh and this manifest -- are
+# all that is needed to install Thonny on a Pixi-enabled machine.
+
+[workspace]
+name = "thonny"
+version = "5.0.0"
+description = "Thonny Python IDE (Pixi-managed install)"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# conda-forge's python bundles the _tkinter module; `tk` supplies the Tk
+# runtime, so no system python3-tk / tkinter package is needed.
+[dependencies]
+python = "3.14.*"
+tk = "*"
+
+# Mirrors the dependency set pinned by the official Thonny Linux installer.
+# Windows/macOS-only deps (adafruit_board_toolkit) are omitted; ptyprocess and
+# dbus-next are linux deps so they are unconditional here (platforms = linux-64).
+[pypi-dependencies]
+thonny = "==5.0.0"
+jedi = "==0.19.*"
+pyserial = "==3.5"
+pylint = "==4.0.*"
+docutils = "==0.22.*"
+mypy = "==1.19.*"
+asttokens = "==3.0.*"
+Send2Trash = "==2.1.*"
+esptool = "==5.2.*"
+paramiko = "==4.*"
+websockets = "==16.*"
+ptyprocess = "==0.7.*"
+dbus-next = "==0.2.*"
