@@ -1,13 +1,14 @@
-// RP2040 on-chip RTC set/get demo (datasheet section 4.8 "RTC").
-//
-// The RP2040 RTC is real hardware, but the Pico has no battery/backup and no
-// 32.768 kHz crystal: it is clocked from the system clock domain, so it keeps
-// real time only while powered and loses it on power-off. There is no time
-// source on the board, so we seed it on boot, then read it back once a second.
-//
-// SDK: hardware_rtc (rtc_init / rtc_set_datetime / rtc_get_datetime /
-// rtc_running, datetime_t). Output: USB CDC serial - see ../SDK.md.
+/*
+RP2040 on-chip RTC set/get demo (datasheet section 4.8 "RTC").
 
+The RP2040 RTC is a real hardware, though Pico has no battery backup.
+RTC is clocked from the system clock domain, it keeps
+real time only while powered.
+Seed RTC on boot, then read it back once a second.
+
+SDK: hardware_rtc (rtc_init / rtc_set_datetime / rtc_get_datetime /
+rtc_running, datetime_t). See output using [USB CDC serial](../SDK.md).
+*/
 #include <stdio.h>
 #include "pico/stdlib.h"
 #include "hardware/rtc.h"
@@ -15,7 +16,7 @@
 
 int main(void) {
     stdio_init_all();
-    sleep_ms(2000);             // let USB CDC enumerate before first print
+    sleep_ms(2000);  // let USB CDC enumerate before first print
 
     rtc_init();
 
@@ -24,13 +25,13 @@ int main(void) {
         .year  = 2026,
         .month = 6,
         .day   = 15,
-        .dotw  = 1,             // Monday
+        .dotw  = 1,  // Monday
         .hour  = 12,
         .min   = 0,
         .sec   = 0,
     };
     rtc_set_datetime(&t);
-    sleep_us(100);              // RTC needs a couple of clocks before a read reflects the set
+    sleep_us(100);  // RTC needs a couple of clocks before a read reflects the set
 
     char buf[64];
     while (true) {

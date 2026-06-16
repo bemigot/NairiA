@@ -11,6 +11,13 @@ minute. Runs under MicroPython via Thonny.
 
 Wiring matches [`display-GC9A01`](../display-GC9A01/Readme.md) (SPI1).
 
+## Install Thonny
+- macOS: `brew install --cask thonny`
+- Linux:
+  - `bash <(curl -s https://thonny.org/installer-for-linux)` - "official",
+     not recommended, needs `sudo`
+  - TODO `install-Thonny.sh`
+
 ## TODO
 
 - Measure RTC drift overnight; expected within ±0.9s over 8h given the ±30 ppm XTAL spec.

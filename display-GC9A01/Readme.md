@@ -1,9 +1,8 @@
 # GC9A01 round display
 
 Bring-up for a 1.28" 240×240 round IPS LCD (GC9A01 driver) over 4-wire SPI.
-Cycles full-screen colors (RED→GREEN→BLUE→WHITE→BLACK, 1 s each) with an
-on-board-LED + USB-serial heartbeat so a dead board is distinguishable from a
-blank panel.
+Cycles full-screen colors (RED → GREEN → BLUE → WHITE → BLACK, 1s each)
+with an on-board-LED + USB-serial heartbeat.
 
 ## Wiring
 
@@ -96,4 +95,4 @@ when you have no probe.
 | Blank screen, LED + serial alive | Wiring (esp. DC/CS/RST), or backlight pin not high |
 | Red ↔ Blue swapped | Flip BGR bit: in `gc9a01.c` change MADCTL (`0x36`) arg `0x08` → `0x00` |
 | Glitchy / garbled | Lower `GC9A01_SPI_HZ` in `gc9a01.h` (e.g. 20 MHz) for long jumper wires |
-| Nothing on serial | Charge-only USB cable — use a data cable |
+| Nothing on serial | Charge-only USB cable / Use a data cable |
