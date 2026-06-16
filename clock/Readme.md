@@ -16,8 +16,31 @@ Wiring matches [`display-GC9A01`](../display-GC9A01/Readme.md) (SPI1).
 - Linux:
   - `bash <(curl -s https://thonny.org/installer-for-linux)` - "official",
      not recommended, needs `sudo`
-  - TODO `install-Thonny.sh`
+  - `install-Thonny.sh`
+
+## Connect & run
+
+**Select the interpreter**: bottom-right menu → **MicroPython (Raspberry Pi
+  Pico)**, then pick the Pico's serial port (e.g. `/dev/ttyACM0` on Linux).
+  You should get a `>>>` REPL.
+
+### Linux: serial-port permission denied
+
+If Thonny reports `[Errno 13] Permission denied: '/dev/ttyACM0'`,
+your user is not in the `dialout` group. Add yourself once:
+
+```bash
+sudo usermod -aG dialout "$USER"
+```
+
+The group only applies to new sessions. Either log out and back in, or — without
+logging out — launch Thonny from a shell that has the group:
+
+```bash
+newgrp dialout
+thonny  # or the full path, e.g.
+~/.local/share/thonny/.pixi/envs/default/bin/thonny
+```
 
 ## TODO
-
 - Measure RTC drift overnight; expected within ±0.9s over 8h given the ±30 ppm XTAL spec.
