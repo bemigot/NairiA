@@ -5,6 +5,7 @@ digit-less dial, with a rainbow ring as the seconds indicator that resets each
 minute. Runs under MicroPython via Thonny.
 
 - [`AnalogClock1.md`](AnalogClock1.md) — wiring, firmware/Thonny setup, design notes
+- [`Drift.md`](Drift.md) — measure RTC drift on the running clock (no reflash)
 - [`analog_clock.py`](analog_clock.py) — the clock
 - [`draw_demo.py`](draw_demo.py) — static text/shapes wiring test
 - [`get_firmware.sh`](get_firmware.sh) — fetch the gc9a01 MicroPython firmware
@@ -43,4 +44,5 @@ thonny  # or the full path, e.g.
 ```
 
 ## TODO
-- Measure RTC drift overnight; expected within ±0.9s over 8h given the ±30 ppm XTAL spec.
+- Measure RTC drift overnight (see [`Drift.md`](Drift.md)); expected within ±0.9s
+  over 8h given the ±30 ppm XTAL spec.
